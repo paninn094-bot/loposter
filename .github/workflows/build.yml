@@ -27,7 +27,7 @@ jobs:
             zlib1g-dev libncurses5-dev libtinfo5 cmake libffi-dev libssl-dev autopoint gettext
 
       - name: Buildozer
-        run: pip install buildozer==1.6.0 cython==3.0.12 setuptools
+        run: pip install buildozer==1.6.0 "cython<3" setuptools
 
       - name: Build
         run: buildozer -v android debug
