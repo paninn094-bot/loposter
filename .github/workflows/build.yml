@@ -29,6 +29,12 @@ jobs:
       - name: Buildozer
         run: pip install buildozer==1.6.0 "cython<3" setuptools
 
+      - name: Pin Android build tools
+        run: |
+          FILE=$(python -c "import buildozer.targets.android as a; print(a.__file__)")
+          sed -i 's/        return build_tools_versions$/        return [parse("35.0.1")]/' "$FILE"
+          grep -n '35.0.1' "$FILE"
+
       - name: Build
         run: buildozer -v android debug
 
